@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For You, My lovelove ♡</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <div id="login" class="screen hero">
+
+    <div class="card">
+
+      <div class="heart-icon">♡</div>
+
+      <p class="small">
+        A little something I made just for you
+      </p>
+
+      <h1>For My Love</h1>
+
+      <p>
+        There is a little surprise waiting behind this door.
+      </p>
+
+      <input
+        id="pass"
+        type="password"
+        placeholder="Enter our passcode"
+      >
+
+      <div>
+        <button onclick="unlock()">
+          Open my gift ♡
+        </button>
+      </div>
+
+      <div id="error" class="error"></div>
+
+      <p class="small">
+        Hint: use a date or number that means something to us.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <div id="gift" class="hidden">
+
+
+    <section class="screen picnic">
+
+      <div class="card">
+
+        <p class="small">
+          ♡ A place I would choose with you
+        </p>
+
+        <h2>
+          Our Picnic Date
+        </h2>
+
+        <p>
+          Imagine us somewhere quiet, surrounded by grass,
+          warm sunlight, good food, and absolutely no reason to rush.
+        </p>
+
+
+        <div class="polaroids">
+
+          <div class="polaroid">
+
+            <div class="photo">
+
+              <img
+                src="pic3.jpg"
+                alt="Our memory"
+              >
+
+            </div>
+
+          </div>
+
+
+          <div class="polaroid">
+
+            <div class="photo">
+
+              <img
+                src="pic.jpg"
+                alt="Our memory"
+              >
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <button onclick="show('date-choice')">
+          Choose Our Date ♡
+        </button>
+
+      </div>
+
+    </section>
+
+
+
+    <section
+      id="date-choice"
+      class="screen date-choice hidden"
+    >
+
+      <div class="card">
+
+        <div class="heart-icon">
+          ♡
+        </div>
+
+        <p class="small">
+          Your choice, my love
+        </p>
+
+        <h2>
+          What kind of date should we have?
+        </h2>
+
+        <p>
+          You choose the date, I'll make it special. ♡
+        </p>
+
+
+        <div class="date-options">
+
+          <button onclick="chooseDate('Sunset Date')">
+            🌅
+            <span>Sunset Date</span>
+          </button>
+
+
+          <button onclick="chooseDate('Movie Date')">
+            🍿
+            <span>Movie Date</span>
+          </button>
+
+
+          <button onclick="chooseDate('Dinner Date')">
+            🍝
+            <span>Dinner Date</span>
+          </button>
+
+
+          <button onclick="chooseDate('Adventure Date')">
+            🌿
+            <span>Adventure Date</span>
+          </button>
+
+        </div>
+
+
+        <div
+          id="date-result"
+          class="date-result hidden"
+        >
+
+          <h2 id="chosen-date"></h2>
+
+          <p>
+            Good choice, lovelove. ♡
+          </p>
+
+          <button onclick="show('date-details')">
+            Choose the Details ♡
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <section
+      id="date-details"
+      class="screen date-details hidden"
+    >
+
+      <div class="card">
+
+        <div class="heart-icon">
+          ♡
+        </div>
+
+        <p class="small">
+          One more thing, my love
+        </p>
+
+        <h2>
+          Let's Plan Our Date
+        </h2>
+
+        <p>
+          Now choose when and where you want our date to be. ♡
+        </p>
+
+
+        <div class="date-form">
+
+          <label for="dateInput">
+            📅 Pick a date
+          </label>
+
+          <input
+            id="dateInput"
+            type="date"
+          >
+
+
+          <label for="timeInput">
+            ⏰ Pick a time
+          </label>
+
+          <input
+            id="timeInput"
+            type="time"
+          >
+
+
+          <label for="placeInput">
+            📍 Where should we go?
+          </label>
+
+          <input
+            id="placeInput"
+            type="text"
+            placeholder="Enter our place"
+          >
+
+        </div>
+
+
+        <button onclick="confirmDate()">
+          Confirm Our Date ♡
+        </button>
+
+
+        <div
+          id="date-confirmation"
+          class="date-result hidden"
+        >
+
+          <h2>
+            It's a date! ♡
+          </h2>
+
+          <p id="final-date"></p>
+
+          <p id="final-time"></p>
+
+          <p id="final-place"></p>
+
+          <p class="small">
+            I can't wait to spend this time with you. ♡
+          </p>
+
+          <button onclick="show('song')">
+            Continue ♡
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <section
+      id="song"
+      class="screen song hidden"
+    >
+
+      <div class="card">
+
+        <div class="music-icon">
+          ♫
+        </div>
+
+        <h2>
+          A Song That Reminds Me of You
+        </h2>
+
+        <p>
+          This song will always remind me of you. ♡
+        </p>
+
+
+        <video
+          id="ourSong"
+          controls
+          playsinline
+          preload="metadata"
+          width="100%"
+        >
+
+          <source
+            src="song.mp4"
+            type="video/mp4"
+          >
+
+          Your browser does not support MP4 video.
+
+        </video>
+
+
+        <br>
+
+
+        <button onclick="show('letter')">
+          Keep going ♡
+        </button>
+
+      </div>
+
+    </section>
+
+
+
+    <section
+      id="letter"
+      class="screen letter hidden"
+    >
+
+      <div class="card">
+
+        <div class="letter-paper">
+
+          <h2>
+            Happy Saturdate, Lovelove ♡
+          </h2>
+
+          <p>
+            My love,
+          </p>
+
+          <p>
+            Another year has passed, and I am still grateful
+            that I get to share this beautiful journey with you.
+          </p>
+
+          <p>
+            Every laugh, every little adventure, and even the
+            ordinary moments mean more to me because I get to
+            experience them with you.
+          </p>
+
+          <p>
+            I may not always have the perfect words, but I hope
+            you always know how much you mean to me.
+          </p>
+
+          <p class="center">
+            I love you. Always. ♡
+          </p>
+
+          <p class="right">
+            — Your Love
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <footer>
+      Made with love ♡
+    </footer>
+
+
+  </div>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
